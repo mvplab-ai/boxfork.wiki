@@ -7,6 +7,8 @@ boxfork gives the agent an isolated Linux sandbox for that code.
 One binary changes a Linux machine into a sandbox service, with a whole GPU for each sandbox that needs one.
 Your code and your data stay on your machine.
 
+Watch [how boxfork works](https://boxfork.dev/) in 84 seconds, and read the documentation as a website at [boxfork.dev](https://boxfork.dev/).
+
 **This wiki is a guide to the documentation.** The documentation itself is in the [`docs/`](https://github.com/mvplab-ai/boxfork/tree/main/docs) folder of the repository.
 There, each page changes together with the code, and each pull request checks the pages.
 
