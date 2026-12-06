@@ -37,7 +37,7 @@ There, each page changes together with the code, and each pull request checks th
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS.
 - On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
 - Version 2 adds speed, an RL kit and product layers.
-- Version 3 adds clusters. Three steps are built. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
+- Version 3 adds clusters. Four steps are built. A drain of a node moves its sandboxes to another node, with their files and the same IDs. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
 
 The [FAQ](FAQ) gives answers to the usual questions.
 
