@@ -18,7 +18,11 @@ boxfork adds a whole GPU for each sandbox, and snapshot and fork.
 ## Do I need Kubernetes?
 
 No. boxfork runs on one Linux machine with Docker. It needs no database and no cluster.
-Version 3 of the roadmap adds Kubernetes for persons who need more than one machine.
+For more than one machine, use one of the two cluster modes:
+
+- On Kubernetes, a Helm chart installs an operator. Each sandbox is a `Sandbox` resource and a gVisor pod. See [Install, On Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes).
+- Without Kubernetes, many boxfork daemons join one control service, `boxfork-control`. You use one address for all of them. See [Clusters](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md).
+
 [Decision 17](https://github.com/mvplab-ai/boxfork/blob/main/docs/decisions.md#17-clusters-run-on-kubernetes-with-boxfork-resources-of-their-own) gives that design.
 
 ## How is a sandbox isolated?

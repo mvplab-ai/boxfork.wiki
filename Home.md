@@ -19,6 +19,8 @@ There, each page changes together with the code, and each pull request checks th
 | Learn boxfork step by step | [Tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md) |
 | Install it on a Linux machine | [Install](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md) |
 | Install it on a cloud machine | [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) or [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md) |
+| Run it on Kubernetes | [Install, On Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes), then [the Kubernetes internals](https://github.com/mvplab-ai/boxfork/blob/main/docs/internals/kubernetes.md) |
+| Put many hosts behind one address | [Clusters](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md) |
 | Use it from Python | [Python SDK reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/python-sdk.md) |
 | Give a sandbox to a model or an agent | [Tutorial, part 5](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md#part-5-give-a-sandbox-to-an-llm), then [MCP and tools reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md) |
 | Use it from a terminal | [CLI reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/cli.md) |
@@ -34,7 +36,8 @@ There, each page changes together with the code, and each pull request checks th
 - Version 1 runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS.
 - It did not run on an NVIDIA GPU, on x86_64 or on a cloud account yet. Thus nothing about GPUs is proven.
-- Version 2 adds speed, an RL kit and product layers. Version 3 adds Kubernetes and more than one cluster.
+- Version 2 adds speed, an RL kit and product layers.
+- Version 3 adds clusters. Two steps are built. The Kubernetes operator ran on one kind cluster with gVisor. The control service `boxfork-control` joined two test daemons on one computer.
 
 The [FAQ](FAQ) gives answers to the usual questions.
 

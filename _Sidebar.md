@@ -8,6 +8,8 @@
 
 - [Tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md)
 - [Install](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md)
+- [Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes)
+- [Clusters](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md)
 - [User guide](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md)
 - [CLI](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/cli.md)
 - [Python SDK](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/python-sdk.md)
