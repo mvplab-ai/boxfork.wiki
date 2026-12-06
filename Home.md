@@ -35,7 +35,7 @@ There, each page changes together with the code, and each pull request checks th
 
 - Version 1 runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS.
-- It did not run on an NVIDIA GPU, on x86_64 or on a cloud account yet. Thus nothing about GPUs is proven.
+- On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
 - Version 2 adds speed, an RL kit and product layers.
 - Version 3 adds clusters. Three steps are built. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
 
