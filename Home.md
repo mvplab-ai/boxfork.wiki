@@ -37,7 +37,7 @@ There, each page changes together with the code, and each pull request checks th
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS.
 - It did not run on an NVIDIA GPU, on x86_64 or on a cloud account yet. Thus nothing about GPUs is proven.
 - Version 2 adds speed, an RL kit and product layers.
-- Version 3 adds clusters. Two steps are built. The Kubernetes operator ran on one kind cluster with gVisor. The control service `boxfork-control` joined two test daemons on one computer.
+- Version 3 adds clusters. Three steps are built. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two test daemons on one computer.
 
 The [FAQ](FAQ) gives answers to the usual questions.
 
