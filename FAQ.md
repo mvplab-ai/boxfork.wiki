@@ -28,9 +28,47 @@ For more than one machine, use one of the two cluster modes:
 ## How is a sandbox isolated?
 
 Each sandbox runs under [gVisor](https://gvisor.dev).
-gVisor gives each sandbox a kernel of its own that runs as a program.
+gVisor is a kernel that runs as a program, and each sandbox gets one of its own.
 The system calls of the code in a sandbox go to that kernel, not to the kernel of your machine.
-The page [security.md](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md) tells you what boxfork protects and what it does not protect.
+
+## Is that a virtual machine, or only namespaces?
+
+It is between the two.
+A plain container is a set of namespaces, and its code calls the kernel of your machine directly.
+A virtual machine has a kernel of its own on virtual hardware.
+With gVisor, the code calls a kernel in user space.
+Only that kernel calls the kernel of your machine, through a small set of system calls.
+It is not a virtual machine.
+
+Two cases have no gVisor, and the sandboxes are then plain containers:
+
+- On macOS, where gVisor does not run. Use this for development and for code that you trust.
+- On a Linux machine where `runsc` is not installed and the daemon runs with `--isolation auto`. Start the daemon with `--isolation gvisor`, and it refuses to run without gVisor.
+
+## Can code get out of a sandbox?
+
+No sandbox is proven to have no defect. gVisor, virtual machines and kernels all had ways out that were found and fixed.
+So boxfork does not say that a sandbox cannot be broken.
+[security.md](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md) gives each boundary, and its part "What is not protected" is the honest list of gaps.
+
+The plan is that people try to break a sandbox and do not get through.
+It has more than one layer, a safe default, and an attack suite that CI runs for each change.
+It also has fuzz tests, an audit from outside and a public challenge.
+[Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) has each item. Nothing of that plan is built yet.
+
+For code that nobody trusts, on a machine with other tenants, wait for the microVM backend ([#37](https://github.com/mvplab-ai/boxfork/issues/37)).
+It gives each sandbox a kernel of its own on virtual hardware.
+
+## What can a sandbox reach on the network?
+
+A sandbox has a network or it has none (`network: false`).
+With a network, on Docker on Linux:
+
+- It cannot reach a different sandbox.
+- It cannot reach the metadata service of a cloud, when the daemon set its firewall rules.
+- It can reach each address on the internet, and a service that listens on the host ([#33](https://github.com/mvplab-ai/boxfork/issues/33)).
+
+A list of permitted destinations is not built yet ([#106](https://github.com/mvplab-ai/boxfork/issues/106)). A record of what was done to each sandbox is not built yet ([#107](https://github.com/mvplab-ai/boxfork/issues/107)).
 
 ## Why gVisor and not Firecracker?
 
@@ -49,6 +87,22 @@ All models. The daemon never calls a model.
 
 [The tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md#part-5-give-a-sandbox-to-an-llm) has a recorded run with GLM 5.4.
 
+## What does the warm pool give up?
+
+A pool keeps sandboxes started and hands one out in about 1.5 ms. A create with no pool took 139 ms on the test machine.
+A pool serves only a plain create.
+A create with a GPU, with environment variables or with volumes does not come from a pool.
+It gets a usual start.
+[#108](https://github.com/mvplab-ai/boxfork/issues/108) is the item that changes this. [performance.md](https://github.com/mvplab-ai/boxfork/blob/main/docs/performance.md) has each number and how it was measured.
+
+## Can I use it for reinforcement learning?
+
+Yes, for the parts that are built.
+The async Python SDK runs many sandboxes at the same time. A reset puts a sandbox back to a snapshot, and a pool hands out a sandbox at once.
+A port bridge lets a trainer reach the server of an environment in a sandbox.
+It is built, and it is in the next release.
+boxfork as a provider of [OpenEnv](https://github.com/huggingface/OpenEnv) is in progress ([#98](https://github.com/mvplab-ai/boxfork/issues/98)).
+
 ## What do snapshot and fork do?
 
 A snapshot saves the files of a sandbox. A fork makes new sandboxes from a snapshot.
@@ -58,12 +112,15 @@ A fork has the files of the original, but not its running processes.
 ## Does it run on my cloud?
 
 It runs on each Linux machine that has Docker: AWS, Google Cloud, a GPU cloud or a server in your office.
-There are guides for [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) and [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md). Nobody did these guides on a real account yet.
+There are guides for [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) and [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md).
+The GPU path of the Google Cloud guide ran on a real project, and [the page records it](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md#what-ran-on-a-real-project). Nobody did the AWS guide on a real account yet.
 
 ## Is it ready for production?
 
 Not yet. boxfork is new.
-Tests show each part, but nothing ran on an NVIDIA GPU, on x86_64 or on a cloud account.
+It has releases, and CI installs each change with gVisor on an x86_64 machine and runs about 300 end-to-end checks.
+A GPU sandbox ran on one NVIDIA L4 on Google Cloud.
+Not proven: machines with more than one GPU, GPU nodes on Kubernetes, and a long run under real load. No person from outside the project examined the security yet.
 [ROADMAP.md](https://github.com/mvplab-ai/boxfork/blob/main/ROADMAP.md) gives each proof that remains.
 
 ## How can I help?

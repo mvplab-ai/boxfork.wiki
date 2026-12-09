@@ -21,7 +21,10 @@ There, each page changes together with the code, and each pull request checks th
 | Install it on a cloud machine | [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) or [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md) |
 | Run it on Kubernetes | [Install, On Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes), then [the Kubernetes internals](https://github.com/mvplab-ai/boxfork/blob/main/docs/internals/kubernetes.md) |
 | Put many hosts behind one address | [Clusters](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md) |
-| Use it from Python | [Python SDK reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/python-sdk.md) |
+| Use it from Python | `pip install boxfork`, then the [Python SDK reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/python-sdk.md) |
+| Put a coding agent in a sandbox | [Guide, Run a coding agent in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#run-a-coding-agent-in-a-sandbox) |
+| Open a terminal in a sandbox | [Guide, Open a terminal in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#open-a-terminal-in-a-sandbox) |
+| Reach a port in a sandbox | [Guide, Reach a port in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#reach-a-port-in-a-sandbox) |
 | Give a sandbox to a model or an agent | [Tutorial, part 5](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md#part-5-give-a-sandbox-to-an-llm), then [MCP and tools reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md) |
 | Use it from a terminal | [CLI reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/cli.md) |
 | Call it from a different language | [HTTP API reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/http-api.md) |
@@ -29,15 +32,21 @@ There, each page changes together with the code, and each pull request checks th
 | Understand how it works | [Architecture](https://github.com/mvplab-ai/boxfork/blob/main/docs/architecture.md), then [Decisions](https://github.com/mvplab-ai/boxfork/blob/main/docs/decisions.md) |
 | Contribute | [CONTRIBUTING.md](https://github.com/mvplab-ai/boxfork/blob/main/CONTRIBUTING.md), then [Development](https://github.com/mvplab-ai/boxfork/blob/main/docs/development.md) |
 | See what comes next | [ROADMAP.md](https://github.com/mvplab-ai/boxfork/blob/main/ROADMAP.md) and the [project board](https://github.com/orgs/mvplab-ai/projects/1) |
+| See the plan for security | [Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) |
 | Correct a problem | [Troubleshooting](https://github.com/mvplab-ai/boxfork/blob/main/docs/troubleshooting.md) |
 
 ## Status
 
-- Version 1 runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
-- It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS.
+- **The latest release is 0.2.0.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
+- **Version 1** runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
+- It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS. For each pull request, CI installs it with gVisor on an x86_64 machine and runs about 300 end-to-end checks.
 - On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
-- Version 2 adds speed, an RL kit and product layers.
-- Version 3 adds clusters, and all five steps are built. The [k3s guide](https://boxfork.dev/k3s/) ran on three Google Cloud VMs. A drain of a node moves its sandboxes to another node, with their files and the same IDs. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
+- **Version 2** adds speed, a kit for reinforcement learning and product layers.
+  - Release 0.2.0 has `boxfork run`, which puts a coding agent in a sandbox with a copy of your project, and `boxfork shell`, a terminal in a sandbox.
+  - A port bridge is built, and it is in the next release. A program reaches a port in a sandbox through the API, with `boxfork port-forward` or `forward()` in the Python SDK.
+  - boxfork as a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning, is in progress ([#98](https://github.com/mvplab-ai/boxfork/issues/98)).
+- **Version 3** adds clusters, and all five steps are built. The [k3s guide](https://boxfork.dev/k3s/) ran on three Google Cloud VMs. A drain of a node moves its sandboxes to another node, with their files and the same IDs. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
+- **Security hardening** is the next large work. The goal is that people try to break a sandbox and do not get through. [The plan](https://github.com/mvplab-ai/boxfork/issues/124) is more than one layer, a safe default, and proof by attack. The proof is an attack suite in CI, fuzz tests, an audit from outside and a public challenge. Nothing of that plan is built yet.
 
 The [FAQ](FAQ) gives answers to the usual questions.
 
