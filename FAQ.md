@@ -103,6 +103,32 @@ A port bridge lets a trainer reach the server of an environment in a sandbox.
 It is in release 0.3.0.
 boxfork as a provider of [OpenEnv](https://github.com/huggingface/OpenEnv) is in progress ([#98](https://github.com/mvplab-ai/boxfork/issues/98)).
 
+## Can a sandbox run for hours or days?
+
+Yes, when you ask for it. By default a sandbox lives for 5 minutes.
+Give a longer timeout at the start, or `0` for no timeout where the host permits it.
+You can change the timeout later if the task needs more time.
+
+A command lives as long as the request of its client. For a task that must continue without you, start the program in the background and read its output from a file.
+A restart or an upgrade of the daemon does not touch a sandbox that runs.
+
+No sandbox of boxfork ran for longer than hours in a test yet. [#136](https://github.com/mvplab-ai/boxfork/issues/136) is the proof of a run of days.
+
+## What happens when a sandbox ends in the middle of a task?
+
+Its files and its processes are gone. A volume stays, and a snapshot that you made before stays.
+
+A sandbox ends when its timeout passes, when you kill it, when it uses all its memory, and when the engine or the machine restarts.
+Your program then gets an error for the command that was running, and 404 `sandbox_not_found` for each later call.
+The reason is only in the log of the daemon.
+
+To continue a task, do it in steps and make a snapshot after each step. When the sandbox ended, start a new sandbox from the last snapshot and do the step again.
+[The guide](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#long-tasks-and-a-sandbox-that-ends-in-the-middle-of-one) has an example that ran on gVisor with a sandbox that was stopped in the middle of a step.
+
+The daemon does not do this work for you yet. [The plan](https://github.com/mvplab-ai/boxfork/issues/137) has four parts.
+The first two are a record of why a sandbox ended, and jobs that run without their client.
+The other two are snapshots on a schedule, and a sandbox that comes back from the last snapshot.
+
 ## What do snapshot and fork do?
 
 A snapshot saves the files of a sandbox. A fork makes new sandboxes from a snapshot.

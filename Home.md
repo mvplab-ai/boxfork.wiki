@@ -32,7 +32,9 @@ There, each page changes together with the code, and each pull request checks th
 | Understand how it works | [Architecture](https://github.com/mvplab-ai/boxfork/blob/main/docs/architecture.md), then [Decisions](https://github.com/mvplab-ai/boxfork/blob/main/docs/decisions.md) |
 | Contribute | [CONTRIBUTING.md](https://github.com/mvplab-ai/boxfork/blob/main/CONTRIBUTING.md), then [Development](https://github.com/mvplab-ai/boxfork/blob/main/docs/development.md) |
 | See what comes next | [ROADMAP.md](https://github.com/mvplab-ai/boxfork/blob/main/ROADMAP.md) and the [project board](https://github.com/orgs/mvplab-ai/projects/1) |
+| Run a task of hours, and continue it after a sandbox ended | [Guide, Long tasks](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#long-tasks-and-a-sandbox-that-ends-in-the-middle-of-one) |
 | See the plan for security | [Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) |
+| See the plan for long-running sandboxes | [Long-running sandboxes](https://github.com/mvplab-ai/boxfork/issues/137) |
 | Correct a problem | [Troubleshooting](https://github.com/mvplab-ai/boxfork/blob/main/docs/troubleshooting.md) |
 
 ## Status
