@@ -54,7 +54,7 @@ So boxfork does not say that a sandbox cannot be broken.
 The plan is that people try to break a sandbox and do not get through.
 It has more than one layer, a safe default, and an attack suite that CI runs for each change.
 It also has fuzz tests, an audit from outside and a public challenge.
-[Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) has each item. Nothing of that plan is built yet.
+[Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) has each item. The first one is done: [the README](https://github.com/mvplab-ai/boxfork/blob/main/README.md#security-model) says what isolates a sandbox and what does not. The other items are not built yet.
 
 For code that nobody trusts, on a machine with other tenants, wait for the microVM backend ([#37](https://github.com/mvplab-ai/boxfork/issues/37)).
 It gives each sandbox a kernel of its own on virtual hardware.
