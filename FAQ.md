@@ -101,7 +101,10 @@ Yes, for the parts that are built.
 The async Python SDK runs many sandboxes at the same time. A reset puts a sandbox back to a snapshot, and a pool hands out a sandbox at once.
 A port bridge lets a trainer reach the server of an environment in a sandbox.
 It is in release 0.3.0.
-boxfork as a provider of [OpenEnv](https://github.com/huggingface/OpenEnv) is in progress ([#98](https://github.com/mvplab-ai/boxfork/issues/98)).
+
+boxfork is also a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), so a trainer such as TRL runs each environment in a sandbox.
+The package is [in the repository](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv), and it is not on PyPI yet.
+The client of OpenEnv ran an environment in a sandbox under gVisor. A few hundred environments at the same time are not proven yet ([#100](https://github.com/mvplab-ai/boxfork/issues/100)).
 
 ## Can a sandbox run for hours or days?
 

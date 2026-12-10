@@ -25,6 +25,7 @@ There, each page changes together with the code, and each pull request checks th
 | Put a coding agent in a sandbox | [Guide, Run a coding agent in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#run-a-coding-agent-in-a-sandbox) |
 | Open a terminal in a sandbox | [Guide, Open a terminal in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#open-a-terminal-in-a-sandbox) |
 | Reach a port in a sandbox | [Guide, Reach a port in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#reach-a-port-in-a-sandbox) |
+| Train with OpenEnv or TRL | [The provider of OpenEnv](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) |
 | Give a sandbox to a model or an agent | [Tutorial, part 5](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md#part-5-give-a-sandbox-to-an-llm), then [MCP and tools reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md) |
 | Use it from a terminal | [CLI reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/cli.md) |
 | Call it from a different language | [HTTP API reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/http-api.md) |
@@ -46,7 +47,7 @@ There, each page changes together with the code, and each pull request checks th
 - **Version 2** adds speed, a kit for reinforcement learning and product layers.
   - Release 0.2.0 has `boxfork run`, which puts a coding agent in a sandbox with a copy of your project, and `boxfork shell`, a terminal in a sandbox.
   - Release 0.3.0 has a port bridge. A program reaches a port in a sandbox through the API, with `boxfork port-forward` or `forward()` in the Python SDK.
-  - boxfork as a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning, is in progress ([#98](https://github.com/mvplab-ai/boxfork/issues/98)).
+  - boxfork is a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning. Each environment of a training run is a sandbox. The package is [in the repository](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv), and it is not on PyPI yet.
 - **Version 3** adds clusters, and all five steps are built. The [k3s guide](https://boxfork.dev/k3s/) ran on three Google Cloud VMs. A drain of a node moves its sandboxes to another node, with their files and the same IDs. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
 - **Security hardening** is the next large work. The goal is that people try to break a sandbox and do not get through. [The plan](https://github.com/mvplab-ai/boxfork/issues/124) is more than one layer, a safe default, and proof by attack. The proof is an attack suite in CI, fuzz tests, an audit from outside and a public challenge. The first item is done: [the README](https://github.com/mvplab-ai/boxfork/blob/main/README.md#security-model) says what isolates a sandbox and what does not. The other items are not built yet.
 
