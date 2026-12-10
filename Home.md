@@ -40,14 +40,15 @@ There, each page changes together with the code, and each pull request checks th
 
 ## Status
 
-- **The latest release is 0.3.0.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
+- **The latest release is 0.3.1.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
 - **Version 1** runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS. For each pull request, CI installs it with gVisor on an x86_64 machine and runs about 300 end-to-end checks.
 - On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
 - **Version 2** adds speed, a kit for reinforcement learning and product layers.
   - Release 0.2.0 has `boxfork run`, which puts a coding agent in a sandbox with a copy of your project, and `boxfork shell`, a terminal in a sandbox.
+  - Release 0.3.1 has `run_steps` in the Python SDK: a long task runs in steps and continues from the last snapshot when its sandbox ended.
   - Release 0.3.0 has a port bridge. A program reaches a port in a sandbox through the API, with `boxfork port-forward` or `forward()` in the Python SDK.
-  - boxfork is a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning. Each environment of a training run is a sandbox. The package is [in the repository](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv), and it is not on PyPI yet.
+  - boxfork is a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning. Each environment of a training run is a sandbox. Install it with `pip install boxfork-openenv`. [Its page](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) gives the options.
 - **Version 3** adds clusters, and all five steps are built. The [k3s guide](https://boxfork.dev/k3s/) ran on three Google Cloud VMs. A drain of a node moves its sandboxes to another node, with their files and the same IDs. On Kubernetes, sandboxes, snapshots, forks and pools ran on a kind cluster with two worker nodes and gVisor. The control service `boxfork-control` joined two kind clusters and a test daemon on one computer, and put sandboxes on each by their labels.
 - **Security hardening** is the next large work. The goal is that people try to break a sandbox and do not get through. [The plan](https://github.com/mvplab-ai/boxfork/issues/124) is more than one layer, a safe default, and proof by attack. The proof is an attack suite in CI, fuzz tests, an audit from outside and a public challenge. The first item is done: [the README](https://github.com/mvplab-ai/boxfork/blob/main/README.md#security-model) says what isolates a sandbox and what does not. The other items are not built yet.
 

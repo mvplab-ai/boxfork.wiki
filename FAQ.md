@@ -103,7 +103,7 @@ A port bridge lets a trainer reach the server of an environment in a sandbox.
 It is in release 0.3.0.
 
 boxfork is also a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), so a trainer such as TRL runs each environment in a sandbox.
-The package is [in the repository](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv), and it is not on PyPI yet.
+Install the package with `pip install boxfork-openenv`. [Its page](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) gives the options.
 The client of OpenEnv ran an environment in a sandbox under gVisor. A few hundred environments at the same time are not proven yet ([#100](https://github.com/mvplab-ai/boxfork/issues/100)).
 
 ## Can a sandbox run for hours or days?
@@ -125,10 +125,11 @@ A sandbox ends when its timeout passes, when you kill it, when it uses all its m
 Your program then gets an error for the command that was running, and 404 `sandbox_not_found` for each later call.
 The reason is only in the log of the daemon.
 
-To continue a task, do it in steps and make a snapshot after each step. When the sandbox ended, start a new sandbox from the last snapshot and do the step again.
+To continue a task, do it in steps and save the files after each step. `run_steps` in the Python SDK does this for you, from release 0.3.1.
+When the sandbox ended, it starts a new sandbox from the last snapshot and does the step again.
 [The guide](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#long-tasks-and-a-sandbox-that-ends-in-the-middle-of-one) has an example that ran on gVisor with a sandbox that was stopped in the middle of a step.
 
-The daemon does not do this work for you yet. [The plan](https://github.com/mvplab-ai/boxfork/issues/137) has four parts.
+The daemon itself does not do this work yet. [The plan](https://github.com/mvplab-ai/boxfork/issues/137) has four parts.
 The first two are a record of why a sandbox ended, and jobs that run without their client.
 The other two are snapshots on a schedule, and a sandbox that comes back from the last snapshot.
 
