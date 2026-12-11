@@ -7,6 +7,7 @@
 **Use**
 
 - [Tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md)
+- [Self-hosting](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md)
 - [Install](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md)
 - [Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes)
 - [Clusters](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md)

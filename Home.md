@@ -17,6 +17,7 @@ There, each page changes together with the code, and each pull request checks th
 | Your aim | Read |
 |---|---|
 | Learn boxfork step by step | [Tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md) |
+| Host boxfork on your own machines | [Host boxfork yourself](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md) |
 | Install it on a Linux machine | [Install](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md) |
 | Install it on a cloud machine | [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) or [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md) |
 | Run it on Kubernetes | [Install, On Kubernetes](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes), then [the Kubernetes internals](https://github.com/mvplab-ai/boxfork/blob/main/docs/internals/kubernetes.md) |
@@ -37,6 +38,35 @@ There, each page changes together with the code, and each pull request checks th
 | See the plan for security | [Security hardening](https://github.com/mvplab-ai/boxfork/issues/124) |
 | See the plan for long-running sandboxes | [Long-running sandboxes](https://github.com/mvplab-ai/boxfork/issues/137) |
 | Correct a problem | [Troubleshooting](https://github.com/mvplab-ai/boxfork/blob/main/docs/troubleshooting.md) |
+
+## Self-hosting
+
+You host boxfork on your own machines. There is no hosted boxfork service, no account and no telemetry.
+One program, the daemon, runs as a systemd service on a Linux machine with Docker and gVisor.
+The guide [Host boxfork yourself](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md) gives each way to host boxfork, what the machine needs, and how to operate the service and keep it safe.
+The same guide is on the site at [boxfork.dev/self-hosting](https://boxfork.dev/self-hosting/).
+
+| Way | Use it when |
+|---|---|
+| [One Linux machine](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md) | You want the simple start. |
+| [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) or [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md) | You want the machine in your own cloud account. |
+| [A GPU machine](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#a-gpu-machine) | Sandboxes need NVIDIA GPUs. |
+| [The daemon as a container](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#as-a-container) | All software on the machine runs in containers. |
+| [A few machines with k3s](https://github.com/mvplab-ai/boxfork/blob/main/docs/k3s.md) | You have a few Linux machines and no Kubernetes. |
+| [A Kubernetes cluster](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes) | You run Kubernetes already. |
+| [Many machines behind one address](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md) | You have more than one daemon or cluster. |
+
+On one Linux machine, this command installs Docker if it is missing, gVisor and the service:
+
+```sh
+curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh
+```
+
+Keep these three rules:
+
+1. **The API key is full control.** One key opens all sandboxes, and it has no users and no scopes. Keep it secret.
+2. **Keep the API on the machine, or behind HTTPS and a firewall.** Plain HTTP sends the key without encryption.
+3. **Give no other person an account on the machine.** A person who can use Docker has the power of root and can read the key.
 
 ## Status
 

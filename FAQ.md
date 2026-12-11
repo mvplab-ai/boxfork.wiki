@@ -145,6 +145,68 @@ It runs on each Linux machine that has Docker: AWS, Google Cloud, a GPU cloud or
 There are guides for [AWS](https://github.com/mvplab-ai/boxfork/blob/main/docs/aws.md) and [Google Cloud](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md).
 The GPU path of the Google Cloud guide ran on a real project, and [the page records it](https://github.com/mvplab-ai/boxfork/blob/main/docs/gcp.md#what-ran-on-a-real-project). Nobody did the AWS guide on a real account yet.
 
+## What do I need to host boxfork?
+
+You need a Linux machine, virtual or physical, x86_64 or arm64, with `sudo`. We tested Ubuntu 24.04.
+The machine needs Docker Engine from docker.com, or no Docker. The installer installs Docker when it is missing, and it installs gVisor.
+For GPU sandboxes, the machine needs an NVIDIA GPU and a machine image with the NVIDIA driver.
+
+The machine needs no open port other than SSH, because the API listens only on the machine itself.
+[What the machine needs](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#what-the-machine-needs) gives each item, and what uses the memory and the disk.
+
+## Can I run it on my laptop or on macOS?
+
+A laptop with Linux is a physical Linux machine, so the installer can install boxfork on it.
+On macOS, gVisor does not run. You can build boxfork from the source and run the daemon with Docker or Podman.
+Each sandbox is then a plain container, which uses the kernel of the machine. Use it for development and for code that you trust.
+The [tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md) shows this way on a Mac.
+
+## Can I run it in a container that I rent?
+
+No. A service that rents a container, and not a machine, cannot host boxfork. Runpod Pods are an example.
+Docker and gVisor do not run in such a container, so use a virtual machine or a physical machine.
+
+A mode for such containers is in work ([#79](https://github.com/mvplab-ai/boxfork/issues/79)). It is only for code that you trust.
+[What cannot host it](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#what-cannot-host-it) gives the details.
+
+## How do I reach it from a different machine?
+
+The API listens only on the machine itself, at `127.0.0.1:7070`. There are three ways to reach it:
+
+- An SSH tunnel: `ssh -N -L 7070:127.0.0.1:7070 <user>@<machine>`. This is the safe default.
+- A private network that you trust: install with `--listen <private address>:7070`, and open the port only to the clients. The traffic is plain HTTP.
+- HTTPS, with a certificate for a domain name that points to the machine.
+
+[Choose how other clients reach the API](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#7-choose-how-other-clients-reach-the-api) gives the commands, also for HTTPS with certbot.
+
+## How do I upgrade it?
+
+Run the install command again on the machine:
+
+```sh
+curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh
+```
+
+The installer upgrades boxfork in place. The sandboxes continue to run, and the service keeps its settings.
+The installer does not update gVisor. [Keep gVisor current](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md#keep-gvisor-current) tells you how to do it.
+
+## What must I back up?
+
+boxfork has no command for a backup, and nobody tested a move to a different machine. The data is in these places:
+
+- the API key and the state file in `/var/lib/boxfork`
+- the settings in `/etc/boxfork/boxfork.env`
+- the snapshots and the volumes in the storage of Docker
+
+A restart of the machine ends the sandboxes that run, but the snapshots and the volumes stay.
+Before you rebuild a machine, keep the settings and the data of the volumes that you need. Copy out the files of the sandboxes with `boxfork cp`.
+[Where the data is](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#where-the-data-is) gives the details.
+
+## Is there a hosted version?
+
+No. You run boxfork on machines that you control.
+A hosted service is in the roadmap for later, after the self-hosted version is proven ([#39](https://github.com/mvplab-ai/boxfork/issues/39)).
+
 ## Is it ready for production?
 
 Not yet. boxfork is new.
