@@ -17,6 +17,8 @@
 - [MCP and tools](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md)
 - [HTTP API](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/http-api.md)
 - [Security](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md)
+- [llms.txt for agents](https://boxfork.dev/llms.txt)
+- [Skill for agents](https://boxfork.dev/skill.md)
 
 **Contribute**
 

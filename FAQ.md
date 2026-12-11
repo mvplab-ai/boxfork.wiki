@@ -77,6 +77,13 @@ gVisor runs on a usual Linux machine and supports NVIDIA GPUs.
 A microVM backend can come later behind the same API.
 [Decision 2](https://github.com/mvplab-ai/boxfork/blob/main/docs/decisions.md#2-gvisor-on-a-container-engine-first-a-microvm-backend-later) gives the reason and the cost.
 
+## How does an agent learn to use boxfork?
+
+Give the agent the file [llms.txt](https://boxfork.dev/llms.txt).
+It tells the agent how to find boxfork, when to ask you first, and how to use a sandbox.
+The [skill for agents](https://boxfork.dev/skill.md) gives the tools, the rules and the errors in full. Its source is [skills/boxfork/SKILL.md](https://github.com/mvplab-ai/boxfork/blob/main/skills/boxfork/SKILL.md).
+The two files tell the agent to ask you before a command that needs `sudo`, and never to print the API key.
+
 ## Which models can use it?
 
 All models. The daemon never calls a model.
@@ -160,6 +167,8 @@ A laptop with Linux is a physical Linux machine, so the installer can install bo
 On macOS, gVisor does not run. You can build boxfork from the source and run the daemon with Docker or Podman.
 Each sandbox is then a plain container, which uses the kernel of the machine. Use it for development and for code that you trust.
 The [tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md) shows this way on a Mac.
+
+To use a daemon on a different machine from a Mac, `pip install boxfork` gives the Python SDK. The CLI and `boxfork mcp` need a build from the source with Go, because no release has them for macOS.
 
 ## Can I run it in a container that I rent?
 

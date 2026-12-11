@@ -27,6 +27,7 @@ There, each page changes together with the code, and each pull request checks th
 | Open a terminal in a sandbox | [Guide, Open a terminal in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#open-a-terminal-in-a-sandbox) |
 | Reach a port in a sandbox | [Guide, Reach a port in a sandbox](https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md#reach-a-port-in-a-sandbox) |
 | Train with OpenEnv or TRL | [The provider of OpenEnv](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) |
+| Let an agent find and use boxfork | [llms.txt](https://boxfork.dev/llms.txt), then the [skill for agents](https://boxfork.dev/skill.md). The source of the skill is [skills/boxfork/SKILL.md](https://github.com/mvplab-ai/boxfork/blob/main/skills/boxfork/SKILL.md). |
 | Give a sandbox to a model or an agent | [Tutorial, part 5](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md#part-5-give-a-sandbox-to-an-llm), then [MCP and tools reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md) |
 | Use it from a terminal | [CLI reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/cli.md) |
 | Call it from a different language | [HTTP API reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/http-api.md) |
