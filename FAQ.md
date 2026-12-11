@@ -10,10 +10,12 @@ An agent runs its code in a sandbox, so that the code cannot damage your machine
 
 ## How is it different from E2B, Modal or Daytona?
 
-Those services run your code on the computers of a different company.
+Their hosted services run your code on the computers of the provider.
 You run boxfork on your own machine, in your own network.
-The SDK feels the same: create a sandbox, run commands, move files.
-boxfork adds a whole GPU for each sandbox, and snapshot and fork.
+The SDK works in the same way: create a sandbox, run commands, move files.
+Each GPU sandbox of boxfork gets a whole GPU, and boxfork can snapshot and fork a sandbox.
+The hosted services are more mature, and they do more.
+The section [boxfork and the other choices](https://github.com/mvplab-ai/boxfork#boxfork-and-the-other-choices) of the README compares the kinds of service.
 
 ## Do I need Kubernetes?
 

@@ -1,6 +1,9 @@
 # boxfork
 
-**The open-source AI sandbox for agents: CPU and GPU sandboxes that you can snapshot and fork, on your own machine.**
+**A sandbox for each agent. Fork it like a file.**<br>
+[A self-hosted alternative to E2B, Modal and Daytona.](https://github.com/mvplab-ai/boxfork#boxfork-and-the-other-choices)
+
+The open-source AI sandbox for agents: CPU and GPU sandboxes that you can snapshot and fork, on your own machine.
 
 An AI agent writes code, and then it must run that code.
 boxfork gives the agent an isolated Linux sandbox for that code.
