@@ -177,7 +177,7 @@ The API listens only on the machine itself, at `127.0.0.1:7070`. There are three
 - A private network that you trust: install with `--listen <private address>:7070`, and open the port only to the clients. The traffic is plain HTTP.
 - HTTPS, with a certificate for a domain name that points to the machine.
 
-[Choose how other clients reach the API](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#7-choose-how-other-clients-reach-the-api) gives the commands, also for HTTPS with certbot.
+[Choose how other clients reach the API](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#5-choose-how-other-clients-reach-the-api) gives the commands, also for HTTPS with certbot.
 
 ## How do I upgrade it?
 
