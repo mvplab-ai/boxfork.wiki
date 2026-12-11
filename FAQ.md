@@ -175,7 +175,7 @@ To use a daemon on a different machine from a Mac, `pip install boxfork` gives t
 
 ## Can I run it in a container that I rent?
 
-Yes, from release 0.4.0, with `--isolation process`, and only for your own code.
+Yes, with `--isolation process`, and only for your own code. Use release 0.4.1 or later: release 0.4.0 had two defects of this mode.
 Docker and gVisor do not run in a container that you rent, for example in a container of a cloud.
 In the process isolation mode, the daemon makes no container: each sandbox is a folder and a Linux user of its own.
 
@@ -185,8 +185,19 @@ These limits come with the mode:
 - The daemon sets no limit on memory or CPU, so one sandbox can take the memory of all the others.
 - `boxfork run` does not work. Use `boxfork create`, `boxfork cp`, and `boxfork exec` or `boxfork shell`.
 
+A sandbox with a GPU uses its own GPU, and the daemon refuses it the other GPUs:
+
+- Landlock lets a GPU sandbox open the control files of the driver and the device file of each of its own GPUs. It opens no file of a different GPU.
+- A sandbox without a GPU opens none of these files.
+- All GPU sandboxes still share the control files and the one driver of the host. The daemon does not clear the memory of a GPU between two sandboxes, and MIG does not work in a sandbox.
+
 The proof script of the mode ran by hand in a container with the default rights of Docker, on one arm64 machine. CI runs it in such a container on x86_64 runners.
-Nobody ran the mode in a real container that a cloud rents, on a GPU or on an older kernel ([#156](https://github.com/mvplab-ai/boxfork/issues/156)).
+
+The build of 0.4.1 ran its proof in a rented GPU container. It was a Pod of Runpod with two NVIDIA A40, on kernel 6.8 with Landlock ABI 4.
+251 checks passed and none failed. Each GPU sandbox used its own GPU and was refused the other.
+
+Nobody ran the mode on a kernel with a Landlock ABI below 4, or on arm64 with a GPU.
+Nobody ran it in a pod of Kubernetes without privileges ([#156](https://github.com/mvplab-ai/boxfork/issues/156)).
 [In a container that you rent](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#in-a-container-that-you-rent) gives the steps.
 
 ## What is the process isolation mode?
@@ -196,7 +207,7 @@ A sandbox is a folder and a Linux user of its own. Its programs are plain proces
 These layers keep two sandboxes apart:
 
 - a Linux user for each sandbox
-- Landlock, so that a sandbox writes only in its own folder and its volumes
+- Landlock, so that a sandbox writes only in its own folder and its volumes, and opens only the device files of its own GPUs
 - a seccomp filter that refuses the system calls that a sandbox does not need
 - no new privileges, and a limit of processes for each sandbox
 
@@ -206,6 +217,7 @@ The mode also has these gaps:
 - no limit on memory and CPU
 - one network for all sandboxes
 - each sandbox reads the command lines of the other sandboxes
+- all GPU sandboxes share the driver of the host, and the memory of a GPU is not cleared between two sandboxes
 
 [The process isolation mode](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md#the-process-isolation-mode) gives each layer and each gap.
 
