@@ -59,6 +59,7 @@ The same guide is on the site at [boxfork.dev/self-hosting](https://boxfork.dev/
 | [A few machines with k3s](https://github.com/mvplab-ai/boxfork/blob/main/docs/k3s.md) | You have a few Linux machines and no Kubernetes. |
 | [A Kubernetes cluster](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#on-kubernetes) | You run Kubernetes already. |
 | [Many machines behind one address](https://github.com/mvplab-ai/boxfork/blob/main/docs/clusters.md) | You have more than one daemon or cluster. |
+| [A container that you rent](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#in-a-container-that-you-rent) | Docker and gVisor do not run there. Use `--isolation process`, and only for your own code. |
 
 On one Linux machine, this command installs Docker if it is missing, gVisor and the service:
 
@@ -74,12 +75,13 @@ Keep these three rules:
 
 ## Status
 
-- **The latest release is 0.3.1.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
+- **The latest release is 0.4.0.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
 - **Version 1** runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS. For each pull request, CI installs it with gVisor on an x86_64 machine and runs about 300 end-to-end checks.
 - On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
 - **Version 2** adds speed, a kit for reinforcement learning and product layers.
   - Release 0.2.0 has `boxfork run`, which puts a coding agent in a sandbox with a copy of your project, and `boxfork shell`, a terminal in a sandbox.
+  - Release 0.4.0 has the process isolation mode, for a container that you rent. It is for your own code. See [The process isolation mode](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md#the-process-isolation-mode).
   - Release 0.3.1 has `run_steps` in the Python SDK: a long task runs in steps and continues from the last snapshot when its sandbox ended.
   - Release 0.3.0 has a port bridge. A program reaches a port in a sandbox through the API, with `boxfork port-forward` or `forward()` in the Python SDK.
   - boxfork is a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), for reinforcement learning. Each environment of a training run is a sandbox. Install it with `pip install boxfork-openenv`. [Its page](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) gives the options.

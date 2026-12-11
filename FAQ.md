@@ -42,10 +42,11 @@ With gVisor, the code calls a kernel in user space.
 Only that kernel calls the kernel of your machine, through a small set of system calls.
 It is not a virtual machine.
 
-Two cases have no gVisor, and the sandboxes are then plain containers:
+Three cases have no gVisor:
 
-- On macOS, where gVisor does not run. Use this for development and for code that you trust.
-- On a Linux machine where `runsc` is not installed and the daemon runs with `--isolation auto`. Start the daemon with `--isolation gvisor`, and it refuses to run without gVisor.
+- On macOS, where gVisor does not run, the sandboxes are plain containers. Use this for development and for code that you trust.
+- On a Linux machine where `runsc` is not installed and the daemon runs with `--isolation auto`, the sandboxes are plain containers. Start the daemon with `--isolation gvisor`, and it refuses to run without gVisor.
+- With `--isolation process`, a sandbox is not a container at all. See "What is the process isolation mode?" below.
 
 ## Can code get out of a sandbox?
 
@@ -174,11 +175,39 @@ To use a daemon on a different machine from a Mac, `pip install boxfork` gives t
 
 ## Can I run it in a container that I rent?
 
-No. A service that rents a container, and not a machine, cannot host boxfork. Runpod Pods are an example.
-Docker and gVisor do not run in such a container, so use a virtual machine or a physical machine.
+Yes, from release 0.4.0, with `--isolation process`, and only for your own code.
+Docker and gVisor do not run in a container that you rent, for example in a container of a cloud.
+In the process isolation mode, the daemon makes no container: each sandbox is a folder and a Linux user of its own.
 
-A mode for such containers is in work ([#79](https://github.com/mvplab-ai/boxfork/issues/79)). It is only for code that you trust.
-[What cannot host it](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#what-cannot-host-it) gives the details.
+These limits come with the mode:
+
+- The sandboxes use the kernel of the machine directly. A defect in that kernel is a way out of a sandbox.
+- The daemon sets no limit on memory or CPU, so one sandbox can take the memory of all the others.
+- `boxfork run` does not work. Use `boxfork create`, `boxfork cp`, and `boxfork exec` or `boxfork shell`.
+
+The proof script of the mode ran by hand in a container with the default rights of Docker, on one arm64 machine. CI runs it in such a container on x86_64 runners.
+Nobody ran the mode in a real container that a cloud rents, on a GPU or on an older kernel ([#156](https://github.com/mvplab-ai/boxfork/issues/156)).
+[In a container that you rent](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#in-a-container-that-you-rent) gives the steps.
+
+## What is the process isolation mode?
+
+`--isolation process` is the third isolation mode, after gVisor and a plain container. It makes no container.
+A sandbox is a folder and a Linux user of its own. Its programs are plain processes of the container that the daemon runs in.
+These layers keep two sandboxes apart:
+
+- a Linux user for each sandbox
+- Landlock, so that a sandbox writes only in its own folder and its volumes
+- a seccomp filter that refuses the system calls that a sandbox does not need
+- no new privileges, and a limit of processes for each sandbox
+
+Nothing stands in front of the kernel of the machine, so the mode is for your own code. `--isolation auto` never selects it, and the daemon writes a warning at its start.
+The mode also has these gaps:
+
+- no limit on memory and CPU
+- one network for all sandboxes
+- each sandbox reads the command lines of the other sandboxes
+
+[The process isolation mode](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md#the-process-isolation-mode) gives each layer and each gap.
 
 ## How do I reach it from a different machine?
 
