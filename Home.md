@@ -75,12 +75,14 @@ Keep these three rules:
 
 ## Status
 
-- **The latest release is 0.4.1.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
+- **The latest release is 0.5.0.** The archives and the images are on [GitHub Releases](https://github.com/mvplab-ai/boxfork/releases), and the Python SDK is on [PyPI](https://pypi.org/project/boxfork/).
 - **Version 1** runs on one machine: sandboxes, snapshot and fork, the Python SDK, the CLI, MCP, GPUs, volumes and an installer.
 - It ran on Docker with gVisor on arm64 Linux, and on Podman on macOS. For each pull request, CI installs it with gVisor on an x86_64 machine and runs about 300 end-to-end checks.
 - On a Google Cloud VM (x86_64) with an NVIDIA L4, a GPU sandbox ran `nvidia-smi` and a CUDA program under gVisor. Machines with more than one GPU are not proven yet.
 - **Version 2** adds speed, a kit for reinforcement learning and product layers.
   - Release 0.2.0 has `boxfork run`, which puts a coding agent in a sandbox with a copy of your project, and `boxfork shell`, a terminal in a sandbox.
+  - Release 0.5.0 has a terminal session and a port bridge on Kubernetes and through `boxfork-control`, the client for macOS, a plugin for Claude Code and HTTPS with one option of the installer. It also has the trusted level of one sandbox, environments with `reset()` and `step()` in the Python SDK, the calls of the Python SDK in the TypeScript SDK, and an OpenAPI file. See [the changelog](https://github.com/mvplab-ai/boxfork/blob/main/CHANGELOG.md).
+  - Release 0.5.0 also corrects a security defect of the process isolation mode of 0.4.0 and 0.4.1: a removed sandbox left a process that ran. Use 0.5.0 or later for that mode.
   - Release 0.4.1 corrects two defects of the process isolation mode of 0.4.0. A GPU sandbox now uses its own GPU, and no sandbox gets the user of an account of the image ([#156](https://github.com/mvplab-ai/boxfork/issues/156)).
   - Release 0.4.0 has the process isolation mode, for a container that you rent. It is for your own code. See [The process isolation mode](https://github.com/mvplab-ai/boxfork/blob/main/docs/security.md#the-process-isolation-mode).
   - Release 0.3.1 has `run_steps` in the Python SDK: a long task runs in steps and continues from the last snapshot when its sandbox ended.

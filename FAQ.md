@@ -87,6 +87,14 @@ It tells the agent how to find boxfork, when to ask you first, and how to use a 
 The [skill for agents](https://boxfork.dev/skill.md) gives the tools, the rules and the errors in full. Its source is [skills/boxfork/SKILL.md](https://github.com/mvplab-ai/boxfork/blob/main/skills/boxfork/SKILL.md).
 The two files tell the agent to ask you before a command that needs `sudo`, and never to print the API key.
 
+For Claude Code, release 0.5.0 has a plugin. This command gives Claude Code the MCP server `boxfork mcp` and the skill:
+
+```sh
+claude plugin install boxfork --marketplace mvplab-ai/boxfork
+```
+
+The plugin needs the client on the `PATH`, and `BOXFORK_URL` and `BOXFORK_API_KEY` in the environment. [The plugin for Claude Code](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/mcp-and-tools.md#the-plugin-for-claude-code) gives the steps.
+
 ## Which models can use it?
 
 All models. The daemon never calls a model.
@@ -111,6 +119,8 @@ Yes, for the parts that are built.
 The async Python SDK runs many sandboxes at the same time. A reset puts a sandbox back to a snapshot, and a pool hands out a sandbox at once.
 A port bridge lets a trainer reach the server of an environment in a sandbox.
 It is in release 0.3.0.
+From release 0.5.0, the Python SDK has `Env` and `VecEnv`: an environment with `reset()` and `step()` on a sandbox, and N environments at the same time.
+[The Python SDK reference](https://github.com/mvplab-ai/boxfork/blob/main/docs/reference/python-sdk.md#environments-for-reinforcement-learning-and-evaluation) gives them.
 
 boxfork is also a provider of [OpenEnv](https://github.com/huggingface/OpenEnv), so a trainer such as TRL runs each environment in a sandbox.
 Install the package with `pip install boxfork-openenv`. [Its page](https://github.com/mvplab-ai/boxfork/tree/main/integrations/openenv) gives the options.
@@ -171,11 +181,19 @@ On macOS, gVisor does not run. You can build boxfork from the source and run the
 Each sandbox is then a plain container, which uses the kernel of the machine. Use it for development and for code that you trust.
 The [tutorial](https://github.com/mvplab-ai/boxfork/blob/main/docs/tutorial.md) shows this way on a Mac.
 
-To use a daemon on a different machine from a Mac, `pip install boxfork` gives the Python SDK. The CLI and `boxfork mcp` need a build from the source with Go, because no release has them for macOS.
+To use a daemon on a different machine from a Mac, `pip install boxfork` gives the Python SDK.
+From release 0.5.0, this command puts the CLI and `boxfork mcp` in `~/.local/bin` on a Mac, without `sudo`. It installs no daemon:
+
+```sh
+curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install-client.sh | sh
+```
+
+The program has no signature of Apple. [Install the client on a Mac](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#install-the-client-on-a-mac) gives the steps.
 
 ## Can I run it in a container that I rent?
 
-Yes, with `--isolation process`, and only for your own code. Use release 0.4.1 or later: release 0.4.0 had two defects of this mode.
+Yes, with `--isolation process`, and only for your own code. Use release 0.5.0 or later.
+Release 0.4.0 had two defects of this mode. Releases 0.4.0 and 0.4.1 have a security defect: a sandbox that was killed or removed left a process that ran, with the network of that sandbox.
 Docker and gVisor do not run in a container that you rent, for example in a container of a cloud.
 In the process isolation mode, the daemon makes no container: each sandbox is a folder and a Linux user of its own.
 
@@ -183,7 +201,7 @@ These limits come with the mode:
 
 - The sandboxes use the kernel of the machine directly. A defect in that kernel is a way out of a sandbox.
 - The daemon sets no limit on memory or CPU, so one sandbox can take the memory of all the others.
-- `boxfork run` does not work. Use `boxfork create`, `boxfork cp`, and `boxfork exec` or `boxfork shell`.
+- `boxfork run` works from release 0.5.0. The agent is a program of the container, and the command installs nothing. With release 0.4.1 or earlier, use `boxfork create`, `boxfork cp`, and `boxfork exec` or `boxfork shell`.
 
 A sandbox with a GPU uses its own GPU, and the daemon refuses it the other GPUs:
 
@@ -229,7 +247,8 @@ The API listens only on the machine itself, at `127.0.0.1:7070`. There are three
 - A private network that you trust: install with `--listen <private address>:7070`, and open the port only to the clients. The traffic is plain HTTP.
 - HTTPS, with a certificate for a domain name that points to the machine.
 
-[Choose how other clients reach the API](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#5-choose-how-other-clients-reach-the-api) gives the commands, also for HTTPS with certbot.
+[Choose how other clients reach the API](https://github.com/mvplab-ai/boxfork/blob/main/docs/self-hosting.md#5-choose-how-other-clients-reach-the-api) gives the commands.
+From release 0.5.0, `install.sh --tls-domain box.example.com` gets a certificate with certbot and renews it. [Over HTTPS](https://github.com/mvplab-ai/boxfork/blob/main/docs/install.md#over-https) gives the steps.
 
 ## How do I upgrade it?
 
